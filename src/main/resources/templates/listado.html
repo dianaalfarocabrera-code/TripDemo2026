@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeLeaf.org">  
+<head>
+<meta charset="UTF-8">
+<title>Categorias Trips</title>
+</head>
+<body>
+	<h1>Trips en El Salvador</hi>
+	<ol>
+		<li th:each="tempTrip : ${listadoTrips}" th:text=${tempTrip}></li>
+	</ol>
+
+</body>
+</html>

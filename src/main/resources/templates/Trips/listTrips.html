@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeLeaf.org">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="favicon.ico">
+
+    <title>Listado de Trips en El Salvador</title>
+    <!-- Bootstrap core CSS -->
+    <link th:href="@{/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link th:href="@{/bootstrap/css/jumbotron.css}" rel="stylesheet">
+    <link th:href="@{/bootstrap/css/sticky-footer-navbar.css}" rel="stylesheet">
+  </head>
+<body>
+
+	<nav th:fragment="menu-principal" class="navbar navbar-expand-md navbar-light fixed-top bg-light">
+        <a class="navbar-brand" href="#">Listado de Trips en El Salvador</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+          <ul class="navbar-nav mr-auto"></ul>
+        </div>
+      </nav>
+	
+<a th:href="@{/trips/index}">
+    <img th:src="@{/imagenes/nuevo.png}" alt="Nuevo" width="100" height="50">
+</a>
+
+        <div th:if="${msg != null}" class='alert alert-success' th:text="${msg}" role='alert'></div>
+
+      
+        <table class="table table-hover">
+            <thead class="thead-light">
+                <tr>
+                    <th>Categoría</th>
+                    <th>Nombre</th>
+                    <th>Fecha publicación</th>
+                    <th>Estatus</th>
+                    <th>Destacado</th>
+                    <th colspan="2">Editar/Borrar</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="trip : ${trips}">
+                    <td th:text="${trip.categoria}"></td>
+                    <td th:text="${trip.nombre}"></td>
+                    <td th:text="${#dates.format(trip.fecha, 'dd-MM-yyyy')}"></td>
+                    <td th:text="${trip.estatus}"></td>
+                    <td>
+                        <span th:if="${trip.destacado == 1}" class="badge badge-success">Si</span> 
+                        <span th:unless="${trip.destacado == 1}" class="badge badge-danger">No</span>
+                    </td>
+                    <td>
+                        
+                        <a th:href="@{/trips/index (id=${trip.id})}" class="btn btn-success btn-sm">Editar</a>
+                    </td>
+                    <td>
+                        <!-- 5. BOTÓN BORRAR (Enlace GET que envía el ID) -->
+                        <a th:href="@{/trips/delete(id=${trip.id})}" class="btn btn-danger btn-sm" 
+                           onclick="return confirm('¿Estás seguro de eliminar este registro?')">Borrar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    <footer th:insert="fragments/footer :: pie-pagina"></footer>
+
+    <!-- Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script th:src="@{/bootstrap/js/bootstrap.min.js}"></script>
+</body>
+</html>
